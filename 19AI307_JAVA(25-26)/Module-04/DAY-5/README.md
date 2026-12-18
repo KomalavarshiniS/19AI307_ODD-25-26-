@@ -1,109 +1,92 @@
-# Ex.No:4(E) DESIGN PATTERN  ---- BEHAVIOUR PATTERN
+
+# Ex.No:4(E) – DESIGN PATTERN – BEHAVIOURAL PATTERN
 
 ## QUESTION:
-Create a program that sends different types of notifications: "email", "sms", and "push". Use the Factory Pattern to generate the appropriate notification sender and call its notifyUser() method.
+Create an Article class where changes to the content are saved as mementos. Let the user view and restore any saved version.
+
+<img width="323" height="158" alt="image" src="https://github.com/user-attachments/assets/165fa487-39b0-4d9e-9f52-3ddff4f5c8a4" />
+
 
 ## AIM:
-To write a Java program that demonstrates a Behavioral Pattern using the Factory Method, allowing different notification types to send messages through a common interface.
+To write a Java program to implement the Memento Design Pattern and save and restore previous versions of an article.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create an interface Notification with method notifyUser().
-4. Implement concrete classes: EmailNotification, SMSNotification, and PushNotification.
-5. Create a NotificationFactory that returns the appropriate object based on user input.
-6. In main(), get the notification type from the user.
-7. Call the notifyUser() method of the returned object.
-8. If no valid type is provided, display an error.
-9. Stop the program.	
-
-
-
-
+## ALGORITHM:
+1. Create a Memento class to store article content.
+2. Create an Article class to manage the article content.
+3. Create an ArrayList to store all saved versions.
+4. Define a method to save each version.
+5. Define a method to restore a particular version.
+6. Get the number of versions and article contents from the user.
+7. Get the version number to restore.
+8. Check whether the version number is valid.
+9. Display the restored content or "Invalid version".
 
 ## PROGRAM:
- ```
-Program to implement a Behaviour Pattern using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
+```
+Program to demonstrate Memento Design Pattern in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
-
 ```java
 import java.util.Scanner;
+import java.util.ArrayList;
 
-interface Notification {
-    void notifyUser();
-}
+class Memento {
+    private String content;
 
-// ===== Concrete Notifications =====
-class EmailNotification implements Notification {
-    public void notifyUser() {
-        System.out.println("Sending Email Notification");
+    Memento(String content) {
+        this.content = content;
+    }
+
+    String getContent() {
+        return content;
     }
 }
 
-class SMSNotification implements Notification {
-    public void notifyUser() {
-        System.out.println("Sending SMS Notification");
-    }
-}
+class Article {
+    private ArrayList<Memento> versions = new ArrayList<>();
 
-class PushNotification implements Notification {
-    public void notifyUser() {
-        System.out.println("Sending Push Notification");
+    void saveVersion(String content) {
+        versions.add(new Memento(content));
     }
-}
 
-// ===== Factory =====
-class NotificationFactory {
-    public Notification createNotification(String type) {
-        if (type == null) return null;
-        switch (type.toLowerCase()) {
-            case "email":
-                return new EmailNotification();
-            case "sms":
-                return new SMSNotification();
-            case "push":
-                return new PushNotification();
-            default:
-                return null;
+    String restoreVersion(int version) {
+        if (version < 1 || version > versions.size()) {
+            return "Invalid version";
         }
+
+        return versions.get(version - 1).getContent();
     }
 }
 
-// ===== Main =====
-public class Main {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        NotificationFactory factory = new NotificationFactory();
 
-        while (true) {
-            String input = sc.nextLine().trim();
-            if (input.equalsIgnoreCase("exit")) break;
+        Article article = new Article();
 
-            Notification n = factory.createNotification(input);
-            if (n != null) {
-                n.notifyUser();
-            } else {
-                System.out.println("Invalid notification type: " + input);
-            }
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < n; i++) {
+            String content = sc.nextLine();
+            article.saveVersion(content);
         }
 
-        sc.close();
+        int version = sc.nextInt();
+
+        System.out.println(article.restoreVersion(version));
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
 
-<img width="683" height="314" alt="image" src="https://github.com/user-attachments/assets/edf5fe49-f708-4e83-be44-62fb79f933b2" />
+<img width="740" height="448" alt="image" src="https://github.com/user-attachments/assets/60334b5c-9420-4c14-b1a2-7fa6fdbb78c5" />
 
 
 ## RESULT:
-Thus, the program demonstrating the Behavioral Pattern using Factory Method to generate different notification types was successfully implemented and executed.
+Thus, the Java program to implement the Memento Behavioural Design Pattern for saving and restoring article versions was successfully executed and the output was verified.
+
