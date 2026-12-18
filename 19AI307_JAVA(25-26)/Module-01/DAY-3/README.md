@@ -1,45 +1,60 @@
 # Ex.No:1(C) LOOPING STATEMENT
 
 ## QUESTION:
-Write a Java program to calculate the factorial of a number using a for loop. The factorial of n is the product of all positive integers less than or equal to n.
+Write a Java program that prompts the user to enter a non-negative integer and then calculates and displays the factorial of the given number.
 
-<img width="267" height="97" alt="image" src="https://github.com/user-attachments/assets/8311303f-eba1-4b7d-9acb-1cd08ceecb74" />
+Use a for loop to perform the calculation.
+
+Make sure to handle the case when the user enters 0.
+
+Display the result in a clear and user-friendly way.
+<img width="247" height="106" alt="image" src="https://github.com/user-attachments/assets/62736d8b-f685-44b8-80e6-b1a71f457e88" />
 
 
 ## AIM:
 
-To write a Java program to find the factorial of a given number.
-
+To write a Java program to calculate the factorial of a given non-negative integer using a for loop.
 
 ## ALGORITHM :
-1. Read an integer n from the user.
-2. Initialize a variable fact to 1.
-
-3. Use a loop to multiply fact by each number from 1 to n.
-4. Store the final product in fact.
-5. Display the factorial of the given number.
+1. Start the program.
+2. Import the Scanner class.
+3. Create a Scanner object.
+4. Declare integer variables to store the number and factorial.
+5. Get a non-negative integer from the user.
+6. Initialize factorial to 1.
+7. Use a for loop from 1 to the given number.
+8. Multiply the factorial by each number in the loop.
+9. Display the factorial result.
+10. Close the Scanner object.
+11. Stop the program.
 
 
 
 ## PROGRAM:
  ```
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S 
+Program to implement Looping Statements using Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133 
 ```
 
 ## SOURCE CODE:
 ```
-import java.util.*;
-public class main{
-    public static void main(String[] args){
-        Scanner input = new Scanner(System.in);
-        int n = input.nextInt();
-        int fact=1;
-        for(int i=1;i<=n;i++){
-                 fact *=i;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        long fact = 1;
+
+        for (int i = 1; i <= n; i++) {
+            fact = fact * i;
         }
-        System.out.println("Factorial of "+n+" is: "+fact);
+
+        System.out.println("Factorial of " + n + " is: " + fact);
+
+        sc.close();
     }
 }
 
@@ -50,9 +65,8 @@ public class main{
 
 ## OUTPUT:
 
-<img width="685" height="188" alt="image" src="https://github.com/user-attachments/assets/7dcfb00e-c175-4fa7-8b99-38f463289e21" />
+<img width="540" height="225" alt="image" src="https://github.com/user-attachments/assets/87e59e94-7f34-41e3-a678-175ad9951859" />
 
 
 ## RESULT:
-Hence, the Java program for finding the factorial of a given number was executed successfully and the result was displayed.
-
+Thus, the Java program to calculate the factorial of a given number using a for loop was successfully executed and the output was verified.
