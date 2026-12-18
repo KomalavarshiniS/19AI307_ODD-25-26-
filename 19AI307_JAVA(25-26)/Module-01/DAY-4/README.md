@@ -4,48 +4,59 @@
 Write a Java Program to Find the Average of Array Elements.
 
 
-<img width="391" height="230" alt="image" src="https://github.com/user-attachments/assets/e089f42e-62cf-4780-ab20-b9540f9ce31d" />
+
+<img width="267" height="168" alt="image" src="https://github.com/user-attachments/assets/d74893ed-aa7a-4651-8d85-4fb087cdabc7" />
 
 ## AIM:
 
-To write a Java program to calculate the factorial of a given number.
-
+To write a Java program to find the average of elements in an array by accepting array elements from the user.
 
 ## ALGORITHM :
-1. Read an integer n from the user.
-2. Initialize a variable fact to 1.
-
-3. Use a loop to multiply fact by each number from 1 to n.
-4. Store the final product in fact.
-5. Display the factorial of the given number.
-
+1. Start the program.
+2. Import the Scanner class to get input from the user.
+3. Create a Scanner object.
+4. Read the size of the array.
+5. Declare an integer array of the given size.
+6. Initialize the sum to 0.
+7. Read the array elements using a for loop.
+8. Add all the elements and calculate their sum.
+9. Calculate the average by dividing the sum by the array size.
+10. Display the average using System.out.printf() with two decimal places.
+11. Close the Scanner object.
+12. Stop the program.
 
 
 
 ## PROGRAM:
  ```
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S
+Program to find the Average of Array Elements using Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
 
 ```
-import java.util.*;
-public class main{
-    public static void main(String[] args){
-        Scanner input = new Scanner(System.in);
-        int n = input.nextInt();
-        int[] array = new int[n];
-        int sum =0;
-        for(int i=0;i<n;i++){
-            int num = input.nextInt();
-            array[i]=num;
-            sum +=array[i];
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            sum += arr[i];
         }
-        double aver = (double)sum/n;
-        System.out.printf("The average of elements is %.2f", aver);
+
+        double average = (double) sum / n;
+
+        System.out.printf("The average of elements is %.2f", average);
+
+        sc.close();
     }
 }
 ```
@@ -56,9 +67,9 @@ public class main{
 
 ## OUTPUT:
 
-<img width="762" height="347" alt="image" src="https://github.com/user-attachments/assets/8add3850-2b56-4a4d-a43e-8858527a6aac" />
+<img width="610" height="405" alt="image" src="https://github.com/user-attachments/assets/b186abd0-e835-440a-81c0-cc43a34e1997" />
 
 
 ## RESULT:
-Hence, the Java program for finding the factorial of a given number was executed successfully and the factorial value was displayed.
+Thus, the Java program to find the average of array elements was successfully executed and the output was verified.
 
