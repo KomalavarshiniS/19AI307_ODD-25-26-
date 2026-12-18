@@ -1,71 +1,53 @@
-# Ex.No:5(A) INPUTSTREAMREADER 
+
+# Ex.No:5(A) – INPUTSTREAMREADER
 
 ## QUESTION:
-Write a program to demonstrate chaining of streams (BufferedReader on top of InputStreamReader on top of System.in)
+Write a Java program to read user input from the keyboard using InputStreamReader.
+
+
+<img width="290" height="85" alt="image" src="https://github.com/user-attachments/assets/86a51d30-7c75-4911-8f7d-29f6c3e91a76" />
+
+
 
 ## AIM:
-To Write a program to demonstrate chaining of streams (BufferedReader on top of InputStreamReader on top of System.in)
+To write a Java program to read input from the keyboard using the InputStreamReader class.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create a BufferedReader object chained with InputStreamReader to read input from the keyboard.
-4.	Read the user’s name as a string using readLine().
-5.	Read the age as a string, then convert it to an integer using Integer.parseInt().
-6.	Display the user details (name and age) on the screen.
-7.	Close the BufferedReader and handle any possible IOException.	
-
-
-
-
-
+## ALGORITHM:
+1. Import the InputStreamReader and BufferedReader classes.
+2. Create an InputStreamReader object to read keyboard input.
+3. Pass the InputStreamReader object to BufferedReader.
+4. Read the user's name using readLine().
+5. Display a welcome message using the entered name.
 
 ## PROGRAM:
- ```
-
-Program to implement a InputStreamReader using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
-
+```
+Program to demonstrate InputStreamReader in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
-```java
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+```
+import java.io.*;
 
-public class ChainingStreamsExample {
-    public static void main(String[] args) {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+class prog {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr =
+            new InputStreamReader(System.in);
 
-        try {
-            String name = br.readLine(); 
+        BufferedReader br = new BufferedReader(isr);
 
-            String ageInput = br.readLine(); 
-            int age = Integer.parseInt(ageInput); 
+        String name = br.readLine();
 
-            System.out.println("--- User Details ---");
-            System.out.println("Name: " + name);
-            System.out.println("Age: " + age);
-
-            br.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        System.out.println("Hello, " + name + "!");
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="701" height="402" alt="image" src="https://github.com/user-attachments/assets/234259fe-b2de-4385-b85f-cb8c70a525f5" />
 
+<img width="377" height="235" alt="image" src="https://github.com/user-attachments/assets/d65d7954-4bda-401a-aaf3-00aedfa71042" />
 
 
 ## RESULT:
-Thus, the program to demonstrate chaining of streams is executed successfully.
+Thus, the Java program to read user input from the keyboard using InputStreamReader was successfully executed and the output was verified.
