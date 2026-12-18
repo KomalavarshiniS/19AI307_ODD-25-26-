@@ -1,68 +1,50 @@
-# Ex.No:2(E) ACCESS MODIFIERS
+
+# Ex.No:2(E) – ACCESS MODIFIERS
 
 ## QUESTION:
-Create a class Calculator with: One non-static method add(int a, int b) that returns the sum, One static method info() that says "Calculator is ready".
-
-```
-import java.util.Scanner;
-
-class Calculator {
-   // Your Methods here
-}
-
-class prog {
-    public static void main(String[] args) {
-         // Your Function Initiation here
-    }
-}
-```
-
-<img width="366" height="184" alt="image" src="https://github.com/user-attachments/assets/36a7fca3-e38d-4e39-a418-cebbea122170" />
+Create a class Student with variables name and rollNumber. Create a method setDetails(String name, int rollNumber) and display them.
 
 
+<img width="237" height="127" alt="image" src="https://github.com/user-attachments/assets/39f5b50d-c85e-4063-a15f-1e43f6c028a5" />
 
 
 ## AIM:
-Create a Calculator class with a non-static add() method to sum two numbers and a static info() method to display a message.
+To write a Java program to demonstrate access modifiers and methods by setting and displaying student details.
 
-
-## ALGORITHM :
-1.	Start and import Scanner to read input.
-
-2. Define Calculator class with a non-static add(a, b) method and a static info()      method.
-
-3. Read two integers from the user using Scanner.
-
-4. Call Calculator.info() and use a Calculator object to calculate the sum with         add(a, b).
-
-5. Display the sum and end the program.
-
-
-
-
+## ALGORITHM:
+1. Start the program.
+2. Create a class named Student.
+3. Declare two variables: name and rollNumber.
+4. Create a method setDetails() to assign values.
+5. Create a method display() to print student details.
+6. Create an object of the Student class in the main() method.
+7. Read name and roll number from the user.
+8. Call setDetails() and display().
+9. Stop the program.
 
 ## PROGRAM:
- ```
-
-Program to implement a Access Modifiers using Java
-Developed by: KOMALAVARSHINI.S
+```
+Program to demonstrate Access Modifiers using Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
-
 ```
 
 ## SOURCE CODE:
-
-```
+```java
 import java.util.Scanner;
 
-class Calculator {
-    
-    public int add(int a, int b) {
-        return a + b;
+class Student {
+    String name;
+    int rollNumber;
+
+    void setDetails(String name, int rollNumber) {
+        this.name = name;
+        this.rollNumber = rollNumber;
     }
 
-    public static void info() {
-        System.out.println("Calculator is ready");
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll Number: " + rollNumber);
     }
 }
 
@@ -70,32 +52,23 @@ class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int a = sc.nextInt();
-        int b = sc.nextInt();
+        Student s = new Student();
 
-        Calculator.info();
+        String name = sc.nextLine();
+        int rollNumber = sc.nextInt();
 
-        Calculator calc = new Calculator();
-        int sum = calc.add(a, b);
-
-        System.out.println("Sum: " + sum);
+        s.setDetails(name, rollNumber);
+        s.display();
 
         sc.close();
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
 
-<img width="576" height="291" alt="image" src="https://github.com/user-attachments/assets/7948428a-1883-4a4c-935e-70ba499028db" />
+<img width="515" height="283" alt="image" src="https://github.com/user-attachments/assets/22266297-5cc0-4bf0-a4c8-af810ddf61cf" />
 
 
 ## RESULT:
-The program displays "Calculator is ready", takes two numbers as input, and then shows their sum.
-
-
-
+Thus, the Java program to demonstrate methods and access modifiers using a Student class was successfully executed and the output was verified.
