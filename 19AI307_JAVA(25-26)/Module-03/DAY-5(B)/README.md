@@ -1,25 +1,30 @@
-# Ex.No:3(F) WRAPPER CLASS
+
+# Ex.No:3(E) – INNER CLASS
 
 ## QUESTION:
 Write a Java program to convert a string to an integer using a wrapper class and perform addition.
 
+
+<img width="147" height="120" alt="image" src="https://github.com/user-attachments/assets/d8a2359f-5763-42d4-83f4-90f449c47749" />
+
+
 ## AIM:
-To convert string inputs into integers using the wrapper class and perform addition.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Add the two integers.
-4.	Display the sum.
+To write a Java program to convert string values into integer values using the Integer wrapper class and perform addition.
 
-
-
-
+## ALGORITHM:
+1. Import the Scanner class.
+2. Create a Scanner object to get input from the user.
+3. Read two numbers as strings.
+4. Convert the strings into integers using Integer.valueOf().
+5. Add the two integer values.
+6. Display the sum.
+7. Stop the program.
 
 ## PROGRAM:
- ```
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S
+```
+Program to demonstrate wrapper class in Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
 ```
 
@@ -27,40 +32,28 @@ RegisterNumber: 212224230133
 ```java
 import java.util.Scanner;
 
-public class Main {
+class prog {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        String str1 = scanner.next();
+        String str1 = sc.nextLine();
+        String str2 = sc.nextLine();
 
-        String str2 = scanner.next();
+        Integer num1 = Integer.valueOf(str1);
+        Integer num2 = Integer.valueOf(str2);
 
-        scanner.close();
+        int sum = num1 + num2;
 
-        try {
-            int num1 = Integer.parseInt(str1);
-            int num2 = Integer.parseInt(str2);
-
-
-            int sum = num1 + num2;
-            System.out.println("Sum = " + sum);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter a valid number.");
-        }
+        System.out.println("Sum = " + sum);
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
 
-<img width="1223" height="414" alt="image" src="https://github.com/user-attachments/assets/e11dbc1a-45c7-4d20-9895-e2a3432588c0" />
+<img width="550" height="320" alt="image" src="https://github.com/user-attachments/assets/6124bf91-7c09-4eda-96f0-ddb3b6b07f04" />
 
 
 
-## RESULT:
-The program successfully converts strings to integers and displays their sum.
+**RESULT:**
+Thus, the Java program to convert strings into integers using the Integer wrapper class and perform addition was successfully executed and the output was verified.
