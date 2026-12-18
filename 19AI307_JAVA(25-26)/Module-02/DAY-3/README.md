@@ -1,157 +1,126 @@
-# Ex.No:2(C) ACCESS SPECIFIERS
+
+# Ex.No:2(C) – ACCESS SPECIFIERS
 
 ## QUESTION:
-Write a Java program to create a class called Smartphone with private instance variables brand, model, and storageCapacity. Provide public getter and setter methods to access and modify these variables. Add a method called increaseStorage() that takes an integer value and increases the storageCapacity by that value.
+Write a Java program to create a class called Person with private instance variables name, age. and country. Provide public getter and setter methods to access and modify these variables.
+
 ```
-import java.util.Scanner;
-
-class Smartphone {
-    private String brand;
-    private String model;
-    private int storageCapacity;
-
-    
-    public String getBrand() {
-        return brand;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public int getStorageCapacity() {
-        return storageCapacity;
-    }
-
-    
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public void setStorageCapacity(int storageCapacity) {
-        this.storageCapacity = storageCapacity;
-    }
+public class Person {
+  
+    private String name;
+    private int age;
+    private String country;
 
    
-    public void increaseStorage(int value) {
-        if (value > 0) {
-            this.storageCapacity += value;
-        }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
     }
 
     
-    public void display() {
-        System.out.println("Brand: " + brand);
-        System.out.println("Model: " + model);
-        System.out.println("Updated Storage Capacity: " + storageCapacity + " GB");
-        System.out.println("------------------------------");
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    
+    public String getCountry() {
+        return country;
+    }
+    public void setCountry(String country) {
+        this.country = country;
     }
 }
 
-//continue your code here
+Continue your code
 
 ```
+
 ## AIM:
-To create a Smartphone class with private attributes and methods to access, modify, and increase storage.
+To write a Java program to demonstrate access specifiers using private variables and public getter and setter methods.
 
-
-## ALGORITHM :
-1. Start the program and create a Smartphone class with private attributes brand,      model, and storageCapacity.
-
-2. Provide getter and setter methods to access and modify the private attributes.
-
-3. Create a method increaseStorage(int value) to add the given value to                storageCapacity.
-4. In the main() method, read input from the user for brand, model, storage capacity, and the value to increase storage.
-
-5. Call the increaseStorage() and display() methods to update and show the           smartphone details, then stop the program.
-
-
-
-
+## ALGORITHM:
+1. Start the program.
+2. Create a class named Person.
+3. Declare name, age, and country as private variables.
+4. Create public getter methods to return the variable values.
+5. Create public setter methods to assign values to the variables.
+6. Create an object of the Person class in the main() method.
+7. Read name, age, and country from the user.
+8. Set the values using setter methods.
+9. Display the values using getter methods.
+10. Stop the program.
 
 ## PROGRAM:
- ```
-
-Program to implement a Access Specifiers using Java
-Developed by: KOMALAVARSHINI
+```
+Program to demonstrate Access Specifiers using Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
-
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.util.Scanner;
 
-class Smartphone {
-    private String brand;
-    private String model;
-    private int storageCapacity;
+class Person {
+    private String name;
+    private int age;
+    private String country;
 
-    public String getBrand() {
-        return brand;
-    }
-    public String getModel() {
-        return model;
-    }
-    public int getStorageCapacity() {
-        return storageCapacity;
+    public String getName() {
+        return name;
     }
 
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-    public void setModel(String model) {
-        this.model = model;
-    }
-    public void setStorageCapacity(int storageCapacity) {
-        this.storageCapacity = storageCapacity;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void increaseStorage(int value) {
-        if (value > 0) {
-            this.storageCapacity += value;
-        }
+    public int getAge() {
+        return age;
     }
 
-    public void display() {
-        System.out.println("Brand: " + brand);
-        System.out.println("Model: " + model);
-        System.out.println("Updated Storage Capacity: " + storageCapacity + " GB");
-        System.out.println("------------------------------");
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 }
 
-public class Main {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        Smartphone phone = new Smartphone();
-        phone.setBrand(sc.nextLine());
-        phone.setModel(sc.nextLine());
-        phone.setStorageCapacity(sc.nextInt());
+        Person p = new Person();
 
-        int increaseValue = sc.nextInt();
-        phone.increaseStorage(increaseValue);
-        phone.display();
+        p.setName(sc.nextLine());
+        p.setAge(sc.nextInt());
+        sc.nextLine();
+        p.setCountry(sc.nextLine());
+
+        System.out.println("Person 1");
+        System.out.println("Name: " + p.getName());
+        System.out.println("Age: " + p.getAge());
+        System.out.println("Country: " + p.getCountry());
+
         sc.close();
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
+<img width="515" height="372" alt="image" src="https://github.com/user-attachments/assets/64acd6af-f350-47fe-85ed-3bf4b3aa55aa" />
 
-<img width="1018" height="456" alt="image" src="https://github.com/user-attachments/assets/624767f6-c2f6-4988-9bbd-ef2b23acfef6" />
 
 
 ## RESULT:
-The program updates and displays the smartphone details, including the increased storage.
-
+Thus, the Java program to demonstrate access specifiers using private variables and public getter and setter methods was successfully executed and the output was verified.
