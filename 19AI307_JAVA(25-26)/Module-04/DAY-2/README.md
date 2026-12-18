@@ -1,97 +1,79 @@
-# Ex.No:4(B)  IMPLEMENT SOLID PRINCIPLES IN JAVA PROGRAM 
+
+# Ex.No:4(B) – IMPLEMENT SOLID PRINCIPLES IN JAVA PROGRAM
 
 ## QUESTION:
-In a gaming lounge, there is only one master console power switch that controls all gaming consoles. Whenever a player turns on any console, it internally triggers the master power. The master switch must ensure only one instance is ever created, regardless of how many times it's accessed, to prevent power fluctuations.
+At an international airport, only one Radar Control Tower exists. Create a Java program using the Singleton pattern to ensure that all incoming flights communicate with the same tower. Register each flight and display the total number of flights.
 
-Every time a player accesses the master switch, it logs an access count. Since the switch is Singleton, the count should increment globally and reflect shared state.
 
-Input Format:
-
-n [Player1] [Player2] ... First line: Integer n – number of players turning on consoles
-
-Next n lines: Each line contains the player's name.
-
-Output Format: For each player, print:
-
-[PlayerName] accessed Master Power Switch. Total accesses so far: [count]
-<img width="699" height="290" alt="image" src="https://github.com/user-attachments/assets/ca534bc2-a226-4b4e-ac9e-df492b81bcf2" />
+<img width="462" height="160" alt="image" src="https://github.com/user-attachments/assets/e40d8465-4277-4892-8280-db05b2eec0c3" />
 
 
 
 ## AIM:
-To implement a Singleton master power switch that logs shared access counts whenever players turn on their consoles.
+To write a Java program to implement the Singleton design pattern and maintain a single instance of the Radar Control Tower.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read an integer n representing the number of players.
-4. For each of the n players:
-a. Read the player’s name.
-b. Access the singleton instance of MasterPowerSwitch using getInstance().
-c. Call logAccess() on the instance to increment and retrieve the total access count.
-d. Print the message: [PlayerName] accessed Master Power Switch. Total accesses so far: [count].
-5. End the program.
-
-
-
-
+## ALGORITHM:
+1. Create a class named RadarControlTower.
+2. Declare a private static object of the class.
+3. Create a private constructor.
+4. Create a static method getInstance() to return the single object.
+5. Create a method to register incoming flights.
+6. Increase the flight count whenever a flight registers.
+7. Read the number of flights and their names.
+8. Display each flight name and the total flight count.
 
 ## PROGRAM:
- ```
-
-Program to implement a Behaviour Pattern using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
+```
+Program to implement Singleton design pattern in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
-
 ```java
-import java.util.*;
+import java.util.Scanner;
 
-class MasterPowerSwitch {
-    private static MasterPowerSwitch instance;
-    private int accessCount = 0;
+class RadarControlTower {
+    private static RadarControlTower instance;
+    private int count = 0;
 
-    private MasterPowerSwitch() {}
+    private RadarControlTower() {
+    }
 
-    public static MasterPowerSwitch getInstance() {
+    public static RadarControlTower getInstance() {
         if (instance == null) {
-            instance = new MasterPowerSwitch();
+            instance = new RadarControlTower();
         }
         return instance;
     }
 
-    public int logAccess() {
-        accessCount++;
-        return accessCount;
+    void registerFlight(String flightName) {
+        count++;
+        System.out.println(flightName +
+            " registered with Radar Control Tower. Total Flights: " + count);
     }
 }
 
-public class prog {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         int n = sc.nextInt();
         sc.nextLine();
 
+        RadarControlTower tower = RadarControlTower.getInstance();
+
         for (int i = 0; i < n; i++) {
-            String player = sc.nextLine();
-            MasterPowerSwitch power = MasterPowerSwitch.getInstance();
-            int count = power.logAccess();
-            System.out.println(player + " accessed Master Power Switch. Total accesses so far: " + count);
+            String flightName = sc.nextLine();
+            tower.registerFlight(flightName);
         }
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
-<img width="1125" height="244" alt="image" src="https://github.com/user-attachments/assets/d669508b-411e-4872-bcfe-65ee12ffc772" />
 
-
+<img width="1161" height="255" alt="image" src="https://github.com/user-attachments/assets/9c7b6e96-c731-41fe-9ac4-7750aff5cd9a" />
 
 ## RESULT:
-The program ensures a single shared instance, incrementing and displaying the total access count for each player.
+Thus, the Java program to implement the Singleton design pattern using a Radar Control Tower was successfully executed and the output was verified.
