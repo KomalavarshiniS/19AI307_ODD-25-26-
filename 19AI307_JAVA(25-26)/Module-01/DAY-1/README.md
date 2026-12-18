@@ -1,23 +1,23 @@
 # Ex.No:1(A) INTRODUCTION TO JAVA PROGRAMMING, DATA TYPES, VARIABLES AND OPERATORS
 
 ## QUESTION:
-Write a program to print "Hey, my first java program!" using output statement.
-
-<img width="291" height="112" alt="image" src="https://github.com/user-attachments/assets/014e5cae-391a-4c62-87d5-2960f4f5827d" />
+Lovely is learning java basics, can you teach her the different types of datatypes in java? Write a program that uses all datatypes and print them all.
+<img width="950" height="361" alt="image" src="https://github.com/user-attachments/assets/4a07312f-b3e8-4d10-a714-d479bb18141d" />
 
 
 ## AIM:
 
-To write and execute a Java program that prints a message on the console.
-
+To write a Java program to demonstrate different data types and variables by accepting values from the user and displaying them using output statements.
 
 ## ALGORITHM :
-1.Create a class named print.
-2. Define the main() method.
-3. Use System.out.println() to display the message.
-4.Compile and run the program.
-5. Display the output on the screen.
-
+1. Start the program.
+2. Import the Scanner class to get input from the user.
+3. Create a Scanner object.
+4. Declare variables using different data types such as byte, short, int, long, float, double, boolean, char and String.
+5. Get the values from the user.
+6. Display all the values using System.out.println().
+7. Close the Scanner object.
+8. Stop the program.
 
 ## PROGRAM:
  ```
@@ -30,11 +30,38 @@ RegisterNumber: 212224230133
 
 
 ```
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hey, my first java program!");
+        Scanner scanner = new Scanner(System.in);
+
+        byte byteValue = scanner.nextByte();
+        short shortValue = scanner.nextShort();
+        int intValue = scanner.nextInt();
+        long longValue = scanner.nextLong();
+        float floatValue = scanner.nextFloat();
+        double doubleValue = scanner.nextDouble();
+        boolean booleanValue = scanner.nextBoolean();
+        char charValue = scanner.next().charAt(0);
+        scanner.nextLine(); // Clear the buffer
+        String stringValue = scanner.nextLine();
+
+        System.out.println("Hey Lovely, let's print all types of data received from user using different data types");
+        System.out.println("This is byte datatype " + byteValue);
+        System.out.println("This is short datatype " + shortValue);
+        System.out.println("This is int datatype " + intValue);
+        System.out.println("This is long datatype " + longValue);
+        System.out.println("This is float datatype " + floatValue);
+        System.out.println("This is double datatype " + doubleValue);
+        System.out.println("This is boolean datatype " + booleanValue);
+        System.out.println("This is char datatype " + charValue);
+        System.out.println("This is string datatype " + stringValue);
+
+        scanner.close();
     }
 }
+
 
 ```
 
@@ -42,8 +69,9 @@ public class Main {
 
 ## OUTPUT:
 
-<img width="892" height="260" alt="image" src="https://github.com/user-attachments/assets/4f08c5ce-c604-4d87-95df-1c0b87d49508" />
+<img width="1358" height="508" alt="image" src="https://github.com/user-attachments/assets/2ee7b09a-a9ca-4764-8de6-3ff5c7052a12" />
+
 
 
 ## RESULT:
-Hence, the Java program for printing the given text was executed successfully and the desired output was displayed on the console.
+Thus, the Java program to demonstrate different data types and variables was successfully executed and the output was verified.
