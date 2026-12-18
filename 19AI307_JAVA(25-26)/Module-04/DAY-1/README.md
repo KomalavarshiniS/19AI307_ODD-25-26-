@@ -1,67 +1,65 @@
-# Ex.No:4(A) EXCEPTION HANDLING
+
+# Ex.No:4(A) – EXCEPTION HANDLING
 
 ## QUESTION:
-If an Integer object is set to null, and you attempt to call .toString() on it, what happens? How can you prevent your code from throwing an exception in such cases?
+You wrote a program that stores some input strings into a String array and prints each string in uppercase.
+However, you're getting a NullPointerException.
+What should you check in your array before calling .toUpperCase() on a element?
 
 ## AIM:
-To write a Java program that demonstrates how a NullPointerException occurs when accessing methods on a null Integer object, and how to handle it using a try–catch block.
+To write a Java program to handle NullPointerException by checking null values before accessing string methods.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read an integer value input.
-4. If the input is 0, assign null to the Integer object num; otherwise assign the input value.
-5. Use a try block to call num.toString():
-   - If num is not null, print its string representation.
-   - If num is null, a NullPointerException will be thrown.
-6. Catch the NullPointerException and print "Null Integer".
-7. Close the scanner.
-8. End the program.	
-
-
-
-
+## ALGORITHM:
+1. Import the Scanner class.
+2. Create a String array.
+3. Get a string input from the user.
+4. Check whether the input is "null".
+5. Store null or the given string in the array.
+6. Check whether the array element is null.
+7. If null, print "Null element".
+8. Otherwise, convert the string into uppercase using toUpperCase().
+9. Display the result.
 
 ## PROGRAM:
- ```
-
-Program to implement a Behaviour Pattern using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
-
+```
+Program to demonstrate NullPointerException handling in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
 
-public class NullPointerIntegerExample {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int input = sc.nextInt();
-        Integer num = (input == 0) ? null : input;
+        String[] arr = new String[1];
 
-        try {
-            System.out.println(num.toString());
-        } catch (NullPointerException e) {
-            System.out.println("Null Integer");
+        String input = sc.nextLine();
+
+        if (input.equalsIgnoreCase("null")) {
+            arr[0] = null;
+        } else {
+            arr[0] = input;
         }
 
-        sc.close();
+        for (String str : arr) {
+            if (str == null) {
+                System.out.println("Null element");
+            } else {
+                System.out.println(str.toUpperCase());
+            }
+        }
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="577" height="285" alt="image" src="https://github.com/user-attachments/assets/e40915d0-0665-4dfe-aadc-f594b35d6d78" />
+
+<img width="558" height="270" alt="image" src="https://github.com/user-attachments/assets/13a55ce7-d203-46c2-9e0e-28fd272428c9" />
 
 
-
-## RESULT:
-The program successfully demonstrates how invoking a method on a null Integer object triggers a NullPointerException, and shows how the exception can be caught and handled gracefully by printing "Null Integer".
+**RESULT:**
+Thus, the Java program to handle NullPointerException by checking null values before calling the toUpperCase() method was successfully executed and the output was verified.
