@@ -8,6 +8,8 @@ Use a for loop to perform the calculation.
 Make sure to handle the case when the user enters 0.
 
 Display the result in a clear and user-friendly way.
+
+
 <img width="247" height="106" alt="image" src="https://github.com/user-attachments/assets/62736d8b-f685-44b8-80e6-b1a71f457e88" />
 
 
