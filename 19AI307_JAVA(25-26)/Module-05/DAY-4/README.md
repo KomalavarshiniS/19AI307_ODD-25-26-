@@ -25,7 +25,7 @@ To Write a java program for determine the priority and name of the current threa
 ## PROGRAM:
  ```
 
-Program to implement a InputStreamReader using Java
+Program to implement a THREAD PRIORITY using Java
 Developed by: KOMALAVARSHINI.S
 RegisterNumber:  212224230133
 ```
