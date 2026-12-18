@@ -1,33 +1,79 @@
-# Ex.No:3(A) INHERITANCE AND AGGREGATION
+
+# Ex.No:3(A) – INHERITANCE AND AGGREGATION
 
 ## QUESTION:
-A jewelry store tracks gold rates for different types of customers. The base class is Customer with attributes like customerId, name, and purchaseWeight (in grams). There are two types of customers: RegularCustomer and PremiumCustomer. RegularCustomer gets a fixed discount of 2% on the gold rate per gram. PremiumCustomer gets a 5% discount plus a special cashback. The base gold rate per gram is input at runtime. For each customer, calculate the final price they pay:
+A food delivery application manages food orders made by two categories of users: NormalUser and PrimeUser.
 
-finalPrice = purchaseWeight * (goldRatePerGram - discount)
+Create a base class Order with attributes orderId, customerName, totalAmount, and deliveryCharge.
 
-For PremiumCustomer, additionally show cashback amount (which is 1% of the final price).
+Create two derived classes:
+1. NormalUser – finalAmount = totalAmount + deliveryCharge.
+2. PrimeUser – finalAmount = totalAmount + (deliveryCharge × 0.5).
+
+Accept exactly three orders and display their details and final payable amount.
+
+
+```
+import java.util.Scanner;
+import java.text.DecimalFormat;
+
+class Order {
+    String orderId;
+    String customerName;
+    double totalAmount;
+    double deliveryCharge;
+
+    public Order(String orderId, String customerName, double totalAmount, double deliveryCharge) {
+        this.orderId = orderId;
+        this.customerName = customerName;
+        this.totalAmount = totalAmount;
+        this.deliveryCharge = deliveryCharge;
+    }
+
+    double calculateFinalAmount() {
+        return totalAmount + deliveryCharge;
+    }
+
+    void display(String userType) {
+        DecimalFormat df = new DecimalFormat("0.00");
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer Name: " + customerName);
+        System.out.println("User Type: " + userType);
+        System.out.println("Total Amount: " + totalAmount);
+        System.out.println("Delivery Charge: " + deliveryCharge);
+        System.out.println("Final Amount: " + df.format(calculateFinalAmount()));
+        
+    }
+}
+
+ 
+
+//Continue your code here
+
+```
+
 
 ## AIM:
-To write a Java program using inheritance to calculate the final gold price for different types of customers (Regular and Premium) based on discounts and cashback.
+To write a Java program to demonstrate inheritance by creating a base class Order and derived classes NormalUser and PrimeUser.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3. Define PremiumCustomer subclass with a 5% discount and 1% cashback on the final price.
-4.	Input the base gold rate per gram at runtime.
-5.	For each customer, calculate and display the final price (and cashback for premium). 	
-
-
-
-
+## ALGORITHM:
+1. Start the program.
+2. Create a base class named Order.
+3. Declare orderId, customerName, totalAmount, and deliveryCharge.
+4. Create a method to calculate the final amount.
+5. Create a derived class NormalUser that inherits Order.
+6. Create a derived class PrimeUser that inherits Order.
+7. For NormalUser, add the full delivery charge.
+8. For PrimeUser, apply a 50% discount on the delivery charge.
+9. Read exactly three order details from the user.
+10. Display the order details and final amount.
+11. Stop the program.
 
 ## PROGRAM:
- ```
-
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S
+```
+Program to demonstrate Inheritance using Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
-
 ```
 
 ## SOURCE CODE:
@@ -35,112 +81,74 @@ RegisterNumber: 212224230133
 import java.util.Scanner;
 import java.text.DecimalFormat;
 
-class Customer {
-    String customerId, name;
-    double purchaseWeight, goldRatePerGram;
+class Order {
+    String orderId;
+    String customerName;
+    double totalAmount;
+    double deliveryCharge;
 
-    Customer(String customerId, String name, double purchaseWeight, double goldRatePerGram) {
-        this.customerId = customerId;
-        this.name = name;
-        this.purchaseWeight = purchaseWeight;
-        this.goldRatePerGram = goldRatePerGram;
+    Order(String orderId, String customerName,
+          double totalAmount, double deliveryCharge) {
+        this.orderId = orderId;
+        this.customerName = customerName;
+        this.totalAmount = totalAmount;
+        this.deliveryCharge = deliveryCharge;
     }
 
-    double getDiscountRate() {
-        return 0; // Default: no discount
+    double calculateFinalAmount() {
+        return totalAmount + deliveryCharge;
     }
 
-    double calculateFinalPrice() {
-        double discountAmount = goldRatePerGram * getDiscountRate() / 100;
-        double effectiveRate = goldRatePerGram - discountAmount;
-        return purchaseWeight * effectiveRate;
-    }
-
-    void display() {
+    void display(String userType) {
         DecimalFormat df = new DecimalFormat("0.00");
-        System.out.println("Customer ID: " + customerId);
-        System.out.println("Name: " + name);
-        System.out.println("Customer Type: General");
-        System.out.println("Purchase Weight: " + purchaseWeight + " grams");
-        System.out.println("Gold Rate per Gram: " + goldRatePerGram);
-        System.out.println("Discount: " + (int)getDiscountRate() + "%");
-        System.out.println("Final Price: " + df.format(calculateFinalPrice()));
+
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer Name: " + customerName);
+        System.out.println("User Type: " + userType);
+        System.out.println("Total Amount: " + totalAmount);
+        System.out.println("Delivery Charge: " + deliveryCharge);
+        System.out.println("Final Amount: " +
+                           df.format(calculateFinalAmount()));
     }
 }
 
-class RegularCustomer extends Customer {
-    RegularCustomer(String customerId, String name, double purchaseWeight, double goldRatePerGram) {
-        super(customerId, name, purchaseWeight, goldRatePerGram);
-    }
-
-    @Override
-    double getDiscountRate() {
-        return 2.0;
-    }
-
-    @Override
-    void display() {
-        DecimalFormat df = new DecimalFormat("0.00");
-        System.out.println("Customer ID: " + customerId);
-        System.out.println("Name: " + name);
-        System.out.println("Customer Type: Regular");
-        System.out.println("Purchase Weight: " + purchaseWeight + " grams");
-        System.out.println("Gold Rate per Gram: " + goldRatePerGram);
-        System.out.println("Discount: " + (int)getDiscountRate() + "%");
-        System.out.println("Final Price: " + df.format(calculateFinalPrice()));
+class NormalUser extends Order {
+    NormalUser(String id, String name, double amount, double charge) {
+        super(id, name, amount, charge);
     }
 }
 
-class PremiumCustomer extends Customer {
-    PremiumCustomer(String customerId, String name, double purchaseWeight, double goldRatePerGram) {
-        super(customerId, name, purchaseWeight, goldRatePerGram);
+class PrimeUser extends Order {
+    PrimeUser(String id, String name, double amount, double charge) {
+        super(id, name, amount, charge);
     }
 
-    @Override
-    double getDiscountRate() {
-        return 5.0;
-    }
-
-    double getCashback() {
-        return calculateFinalPrice() * 0.01;
-    }
-
-    @Override
-    void display() {
-        DecimalFormat df = new DecimalFormat("0.00");
-        System.out.println("Customer ID: " + customerId);
-        System.out.println("Name: " + name);
-        System.out.println("Customer Type: Premium");
-        System.out.println("Purchase Weight: " + purchaseWeight + " grams");
-        System.out.println("Gold Rate per Gram: " + goldRatePerGram);
-        System.out.println("Discount: " + (int)getDiscountRate() + "%");
-        System.out.println("Final Price: " + df.format(calculateFinalPrice()));
-        System.out.println("Cashback: " + df.format(getCashback()));
+    double calculateFinalAmount() {
+        return totalAmount + (deliveryCharge * 0.5);
     }
 }
 
-public class prog {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        while (sc.hasNext()) {
-            String type = sc.next();
-            String customerId = sc.next();
-            String name = sc.next();
-            double weight = sc.nextDouble();
-            double goldRate = sc.nextDouble();
+        for (int i = 0; i < 3; i++) {
+            String type = sc.nextLine();
+            String id = sc.nextLine();
+            String name = sc.nextLine();
+            double amount = sc.nextDouble();
+            double charge = sc.nextDouble();
+            sc.nextLine();
 
-            Customer c;
-            if (type.equalsIgnoreCase("Regular")) {
-                c = new RegularCustomer(customerId, name, weight, goldRate);
-            } else if (type.equalsIgnoreCase("Premium")) {
-                c = new PremiumCustomer(customerId, name, weight, goldRate);
+            Order obj;
+
+            if (type.equalsIgnoreCase("Prime")) {
+                obj = new PrimeUser(id, name, amount, charge);
             } else {
-                c = new Customer(customerId, name, weight, goldRate);
+                obj = new NormalUser(id, name, amount, charge);
             }
 
-            c.display();
-            System.out.println();
+            obj.display(type);
         }
 
         sc.close();
@@ -148,16 +156,10 @@ public class prog {
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
+<img width="517" height="515" alt="image" src="https://github.com/user-attachments/assets/0323f15e-2c94-4d31-af9f-fc87dcbcd17e" />
 
-
-<img width="1290" height="746" alt="image" src="https://github.com/user-attachments/assets/5a74858f-886a-4573-98a5-b9cefef91af2" />
 
 
 ## RESULT:
-The program successfully calculates and displays the final payable price for both Regular and Premium customers with applicable discounts and cashback.
+Thus, the Java program to demonstrate inheritance using the Order, NormalUser, and PrimeUser classes was successfully executed and the output was verified.
