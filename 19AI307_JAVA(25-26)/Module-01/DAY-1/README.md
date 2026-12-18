@@ -30,18 +30,19 @@ RegisterNumber: 212224230133
 
 
 ```
-public class print {
-    public static void main(String[] args){
+public class Main {
+    public static void main(String[] args) {
         System.out.println("Hey, my first java program!");
     }
 }
+
 ```
 
 
 
 ## OUTPUT:
 
-<img width="629" height="109" alt="image" src="https://github.com/user-attachments/assets/95597e02-4c7f-4677-896e-9b2dae20d88e" />
+<img width="892" height="260" alt="image" src="https://github.com/user-attachments/assets/4f08c5ce-c604-4d87-95df-1c0b87d49508" />
 
 
 ## RESULT:
