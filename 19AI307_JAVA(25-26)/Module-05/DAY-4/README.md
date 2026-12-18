@@ -1,69 +1,66 @@
-# Ex.No:5(D) THREAD PRIORITY
+
+# Ex.No:5(D) – THREAD PRIORITY
 
 ## QUESTION:
-Write a java program for determine the priority and name of the current thread.
+Write a java program for set the priority and name of the current thread.
 
 Note : Read the threadname from the User
 
+Set the Priority as 2.
+
+<img width="272" height="147" alt="image" src="https://github.com/user-attachments/assets/de9996d8-e4b9-4e29-927b-8a321e9d64ba" />
+
+
 ## AIM:
-To Write a java program for determine the priority and name of the current thread.
+To write a Java program to set and display the name and priority of the current thread.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read a thread name from the user using Scanner.
-4.	Get the reference of the current running thread using Thread.currentThread().
-5.	Change the name of the current thread to the user-provided name.
-6.	Retrieve the current thread’s priority using getPriority().
-7.	Print the thread’s priority, updated name, and full thread information.
-
-
-
-
-
+## ALGORITHM:
+1. Import the Scanner class.
+2. Create a Scanner object to read the thread name.
+3. Get the current thread using Thread.currentThread().
+4. Set the thread name using setName().
+5. Set the priority as 2 using setPriority().
+6. Display the thread priority.
+7. Display the thread name.
+8. Display the current thread details.
 
 ## PROGRAM:
- ```
-
-Program to implement a THREAD PRIORITY using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
+```
+Program to demonstrate Thread Priority in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
 
-public class CurrentThreadInfo {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        String threadName = sc.nextLine();
+        String name = sc.nextLine();
 
-        Thread currentThread = Thread.currentThread();
+        Thread t = Thread.currentThread();
 
-        currentThread.setName(threadName);
+        t.setName(name);
+        t.setPriority(2);
 
-        int priority = currentThread.getPriority();
+        System.out.println("Priority of Thread: " +
+                t.getPriority());
 
-        System.out.println("Priority of Thread: " + priority);
-        System.out.println("Name of Thread: " + currentThread.getName());
-        System.out.println(currentThread);
+        System.out.println("Name of Thread: " +
+                t.getName());
 
-        sc.close();
+        System.out.println(t);
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="810" height="216" alt="image" src="https://github.com/user-attachments/assets/b2db9cf1-77ce-4451-bc07-0b07bbc50590" />
 
+<img width="501" height="237" alt="image" src="https://github.com/user-attachments/assets/fa22d3c3-0632-4fcf-bb4d-8b9e51c6bcf9" />
 
 
 ## RESULT:
-Thus, the program to determine the priority and name of the current thread is executed successfully.
+Thus, the Java program to set and display the name and priority of the current thread was successfully executed and the output was verified.
