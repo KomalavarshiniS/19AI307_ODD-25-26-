@@ -1,93 +1,120 @@
-# Ex.No:3(b) POLYMORPHISM
+
+# Ex.No:3(B) – POLYMORPHISM
+
 ## QUESTION:
-Write a Java program demonstrating method overriding. Create a class Animal with a method sound(). Subclass it as Dog, Cat, Cow, each overriding the sound() method.
+Write a Java program to:
+
+1.Create a base class Shape with methods draw() and calculateArea().
+
+2.Create two subclasses:
+
+    Circle: overrides draw() and calculateArea() to handle a circle.
+
+    Cylinder: overrides draw() and overrides calculateArea() to calculate the total surface area of the cylinder 
+
+3.Take input from the user to choose between circle and cylinder, and input relevant dimensions.
+
+
+<img width="207" height="120" alt="image" src="https://github.com/user-attachments/assets/2177d99e-1f64-4b54-82e9-788f7dbf5fd5" />
+
 
 
 ## AIM:
-To write a Java program that demonstrates method overriding using inheritance and polymorphism.
+To write a Java program to demonstrate runtime polymorphism using method overriding.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Override the sound() method in each subclass to print specific sounds.
-4.	In main(), use an Animal reference to point to each subclass object.
-5.	Call the sound() method to demonstrate runtime polymorphism.
-
-
-
-
-
+## ALGORITHM:
+1. Create a base class Shape with draw() and calculateArea() methods.
+2. Create a subclass Circle and override both methods.
+3. Create a subclass Cylinder and override both methods.
+4. Get the shape type from the user.
+5. Read the required dimensions.
+6. Call the overridden methods using the base class reference.
+7. Display the result.
 
 ## PROGRAM:
- ```
-
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S
+```
+Program to demonstrate polymorphism using method overriding in Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
-
 ```
 
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
 
-class Animal {
-    void sound() {
-        System.out.println("Unknown animal");
+class Shape {
+    void draw() {
+    }
+
+    void calculateArea() {
     }
 }
 
-class Dog extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Dog barks");
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    void draw() {
+        System.out.println("Drawing a circle...");
+    }
+
+    void calculateArea() {
+        double area = Math.PI * radius * radius;
+        System.out.printf("Area: %.2f%n", area);
     }
 }
 
-class Cat extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Cat meows");
+class Cylinder extends Shape {
+    double radius, height;
+
+    Cylinder(double radius, double height) {
+        this.radius = radius;
+        this.height = height;
+    }
+
+    void draw() {
+        System.out.println("Drawing a cylinder...");
+    }
+
+    void calculateArea() {
+        double area = 2 * Math.PI * radius * (radius + height);
+        System.out.printf("Area: %.2f%n", area);
     }
 }
 
-class Cow extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Cow moos");
-    }
-}
-
-public class prog {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        while (sc.hasNextLine()) {
-            String input = sc.nextLine().trim();
-            if (input.isEmpty()) continue;
 
-            Animal a;
-            switch(input.toLowerCase()) {
-                case "dog": a = new Dog(); break;
-                case "cat": a = new Cat(); break;
-                case "cow": a = new Cow(); break;
-                default: a = new Animal();
-            }
-            a.sound();
+        String type = sc.nextLine();
+
+        Shape shape;
+
+        if (type.equalsIgnoreCase("circle")) {
+            double radius = sc.nextDouble();
+            shape = new Circle(radius);
+        } 
+        else if (type.equalsIgnoreCase("cylinder")) {
+            double radius = sc.nextDouble();
+            double height = sc.nextDouble();
+            shape = new Cylinder(radius, height);
+        } 
+        else {
+            System.out.println("Invalid shape type.");
+            return;
         }
-        sc.close();
+
+        shape.draw();
+        shape.calculateArea();
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="1215" height="500" alt="image" src="https://github.com/user-attachments/assets/b8a9e748-162e-4206-8746-d2a053094f1e" />
-
-
+<img width="517" height="307" alt="image" src="https://github.com/user-attachments/assets/95546000-75e5-40fb-9f78-572b7fe07d6c" />
 
 ## RESULT:
-The program successfully demonstrates method overriding, showing different behaviors of the sound() method for different animal subclasses.
+Thus, the Java program to demonstrate polymorphism using method overriding was successfully executed and the output was verified.
