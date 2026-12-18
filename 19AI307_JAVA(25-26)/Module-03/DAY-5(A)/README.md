@@ -1,76 +1,73 @@
-# Ex.No:3(E) INNER CLASS
+
+# Ex.No:3(E) – INNER CLASS
 
 ## QUESTION:
-Write a Java program to create an inner class and access it from the outer class.
+Write a Java program where the inner class is declared private and accessed through a method in the outer class.
+
+
+<img width="330" height="95" alt="image" src="https://github.com/user-attachments/assets/8d20fc91-e217-4747-9078-7c6856b7abd3" />
+
+
 
 ## AIM:
-To demonstrate accessing an inner class from an outer class in Java.
+To write a Java program to demonstrate a private inner class and access it through a method of the outer class.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	In main(), create an object of the outer class.
-4.	Use it to create an object of the inner class.
-5.	Call the inner class method.
-
-
-
-
-
+## ALGORITHM:
+1. Create an outer class named Outer.
+2. Declare a private inner class named Inner.
+3. Create a variable to store an integer value inside the inner class.
+4. Define a method in the outer class to access the private inner class.
+5. Get an integer input from the user.
+6. Create the inner class object through the outer class method.
+7. Display the stored value.
 
 ## PROGRAM:
- ```
-
-Program to implement variables and Operators using Java
-Developed by: KOMALAVARSHINI.S
+```
+Program to demonstrate private inner class in Java
+Developed by: KOMALAVARSHINI S
 RegisterNumber: 212224230133
-
 ```
 
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
 
-class OuterClass {
-    String name;
+class Outer {
+    private class Inner {
+        int data;
 
-    OuterClass(String name) {
-        this.name = name;
-    }
-
-    void display() {
-        InnerClass inner = new InnerClass();
-        inner.showMessage();
-    }
-
-    class InnerClass {
-        void showMessage() {
-            System.out.println("Hello, " + name + "! This message is from the Inner Class.");
+        Inner(int data) {
+            this.data = data;
         }
+
+        void display() {
+            System.out.println("Data set inside private inner class: " + data);
+        }
+    }
+
+    void accessInnerClass(int value) {
+        Inner obj = new Inner(value);
+        obj.display();
     }
 }
 
-public class Main {
+class prog {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("");
-        String input = scanner.next();
-        scanner.close();
+        Scanner sc = new Scanner(System.in);
 
-        OuterClass outer = new OuterClass(input);
-        outer.display();
+        int value = sc.nextInt();
+
+        Outer obj = new Outer();
+        obj.accessInnerClass(value);
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
-<img width="1223" height="347" alt="image" src="https://github.com/user-attachments/assets/5daa14f0-598f-44ca-a98a-ba2e4b762976" />
 
+<img width="1926" height="816" alt="image" src="https://github.com/user-attachments/assets/466120ca-1dee-41d4-9e4b-0689c5cf4ecd" />
 
 
 ## RESULT:
-The program successfully accesses and prints data from the inner class using the outer class.
+Thus, the Java program to demonstrate a private inner class accessed through a method in the outer class was successfully executed and the output was verified.
+
