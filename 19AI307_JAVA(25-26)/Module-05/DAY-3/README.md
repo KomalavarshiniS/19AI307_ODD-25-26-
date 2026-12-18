@@ -22,7 +22,7 @@ To Write a program to count the number of words in a file.
 ## PROGRAM:
  ```
 
-Program to implement a InputStreamReader using Java
+Program to implement a File handling using Java
 Developed by: KOMALAVARSHINI.S
 RegisterNumber:  212224230133
 
