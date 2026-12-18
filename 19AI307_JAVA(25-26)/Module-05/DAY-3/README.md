@@ -1,80 +1,73 @@
-# Ex.No:5(C)  FILE HANDLING USING JAVA
+
+
+# Ex.No:5(C) – FILE HANDLING USING JAVA
+
 ## QUESTION:
-Write a program to count the number of words in a file.
+Write a Java program to count the number of characters in a file.
+
+<img width="402" height="108" alt="image" src="https://github.com/user-attachments/assets/231f147a-a4e0-4a43-8c2d-c30dbcfa37e6" />
+
+
 
 ## AIM:
-To Write a program to count the number of words in a file.
+To write a Java program to create a file, write text into it, and count the total number of characters using file handling.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read a full line of text from the user and write it into a file using BufferedWriter.
-4.	Open the same file using BufferedReader to read its contents line by line.
-5.	For each line, trim it and split it into words using whitespace as the delimiter.
-6.	Count all valid words and accumulate the total word count.
-7.	Print the total number of words and close all streams properly.
-
-
-
-
-
+## ALGORITHM:
+1. Import the Scanner and Java I/O packages.
+2. Get a text input from the user.
+3. Create a file using FileWriter.
+4. Write the input text into the file.
+5. Close the FileWriter.
+6. Open the file using FileReader.
+7. Read each character from the file.
+8. Count the total number of characters.
+9. Display the character count.
+10. Close the FileReader.
 
 ## PROGRAM:
  ```
-
-Program to implement a File handling using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
-
+Program to count the number of characters in a file using Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
-```java
-import java.io.*;
+```java id="c7m4px"
 import java.util.Scanner;
+import java.io.*;
 
-public class WordCountFile {
-    public static void main(String[] args) {
+class prog {
+    public static void main(String[] args) throws IOException {
         Scanner sc = new Scanner(System.in);
-        String fileName = "input.txt";
 
-        try {
-            String input = sc.nextLine();
+        String text = sc.nextLine();
 
-            BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
-            writer.write(input);
-            writer.close();
+        FileWriter fw = new FileWriter("sample.txt");
+        fw.write(text);
+        fw.close();
 
-            BufferedReader reader = new BufferedReader(new FileReader(fileName));
-            int wordCount = 0;
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] words = line.trim().split("\\s+"); 
-                if (!line.trim().isEmpty()) {
-                    wordCount += words.length;
-                }
-            }
-            reader.close();
+        FileReader fr = new FileReader("sample.txt");
 
-            System.out.println("Number of words in the file: " + wordCount);
+        int count = 0;
+        int ch;
 
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            sc.close();
+        while ((ch = fr.read()) != -1) {
+            count++;
         }
+
+        fr.close();
+
+        System.out.println(
+            "Number of characters written to the file: " + count);
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="1137" height="250" alt="image" src="https://github.com/user-attachments/assets/464a8ea0-58a3-4297-a4a1-57645ed42f12" />
+
+<img width="820" height="280" alt="image" src="https://github.com/user-attachments/assets/6db3c0c5-d92d-4cee-9f2f-2df4ed2018f9" />
+
 
 
 ## RESULT:
-Thus, the program to count the number of words in a file executed successfully.
+Thus, the Java program to write text into a file and count the number of characters using FileWriter and FileReader was successfully executed and the output was verified.
