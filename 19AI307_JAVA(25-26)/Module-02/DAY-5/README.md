@@ -3,7 +3,7 @@
 ## QUESTION:
 Create a class Calculator with: One non-static method add(int a, int b) that returns the sum, One static method info() that says "Calculator is ready".
 
-
+```
 import java.util.Scanner;
 
 class Calculator {
@@ -15,6 +15,7 @@ class prog {
          // Your Function Initiation here
     }
 }
+```
 
 <img width="366" height="184" alt="image" src="https://github.com/user-attachments/assets/36a7fca3-e38d-4e39-a418-cebbea122170" />
 
