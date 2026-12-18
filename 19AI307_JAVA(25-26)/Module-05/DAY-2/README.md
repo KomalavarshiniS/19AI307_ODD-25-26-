@@ -22,7 +22,7 @@ To Write a Java program to serialize a collection of objects (like ArrayList) in
 ## PROGRAM:
  ```
 
-Program to implement a InputStreamReader using Java
+Program to implement SERIALIZATION AND DESERIALIZATION using Java
 Developed by: KOMALAVARSHINI.S
 RegisterNumber:  212224230133
 
