@@ -1,120 +1,128 @@
-# Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
+
+# Ex.No:4(D) – DESIGN PATTERN – ABSTRACT FACTORY
 
 ## QUESTION:
-You are asked to simulate a simple Shape Drawing Tool using the Factory Design Pattern in Java.
+You’re creating a cross-platform UI tool using the Abstract Factory pattern. Implement factories to create Button and Checkbox for "dark" and "light" themes. Let the user choose the theme, then generate UI components and display their types.
 
-You will implement a Shape interface with concrete classes for different shapes (Circle, Square, Rectangle). Using a ShapeFactory, your program will take shape names from user input and draw them accordingly. If the shape is unknown, print an error message.
+
+<img width="227" height="123" alt="image" src="https://github.com/user-attachments/assets/0ac14ac8-39ec-4ac7-9ac6-c7c0f4b311ae" />
+
 
 ## AIM:
-To write a Java program that implements the Factory Design Pattern to create and draw shapes dynamically based on user input.
+To write a Java program to implement the Abstract Factory Design Pattern for creating UI components based on different themes.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create a Shape interface containing a draw() method.
-4. Create concrete classes Circle, Square, and Rectangle implementing Shape.
-5. Create a ShapeFactory class with a method getShape(String shapeType).
-6. In the main() method, accept user input for shape type.
-7. Call factory method to get the appropriate object.
-8. Draw the shape or print error if unknown.
-9. Stop the program.	
-
-
-
-
+## ALGORITHM:
+1. Create an interface Button with a method display().
+2. Create an interface Checkbox with a method display().
+3. Implement DarkButton and DarkCheckbox classes.
+4. Implement LightButton and LightCheckbox classes.
+5. Create an abstract factory interface UIFactory.
+6. Create DarkFactory and LightFactory classes.
+7. Get the theme from the user.
+8. Create the appropriate factory based on the theme.
+9. Display the created Button and Checkbox.
+10. If the theme is invalid, display "Invalid theme".
 
 ## PROGRAM:
- ```
-
-Program to implement a Behaviour Pattern using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
-
+```
+Program to demonstrate Abstract Factory Design Pattern in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
-
 ```java
 import java.util.Scanner;
 
-interface Shape {
-    void draw();
+interface Button {
+    void display();
 }
 
-class Circle implements Shape {
-    public void draw() {
-        System.out.println("Drawing Circle");
+interface Checkbox {
+    void display();
+}
+
+class DarkButton implements Button {
+    public void display() {
+        System.out.println("Dark Button created");
     }
 }
 
-class Square implements Shape {
-    public void draw() {
-        System.out.println("Drawing Square");
+class DarkCheckbox implements Checkbox {
+    public void display() {
+        System.out.println("Dark Checkbox created");
     }
 }
 
-class Rectangle implements Shape {
-    public void draw() {
-        System.out.println("Drawing Rectangle");
+class LightButton implements Button {
+    public void display() {
+        System.out.println("Light Button created");
     }
 }
 
-class ShapeFactory {
-    public Shape getShape(String shapeType) {
-        if (shapeType == null) {
-            return null;
-        }
-        switch (shapeType.toLowerCase()) {
-            case "circle":
-                return new Circle();
-            case "square":
-                return new Square();
-            case "rectangle":
-                return new Rectangle();
-            default:
-                return null;
-        }
+class LightCheckbox implements Checkbox {
+    public void display() {
+        System.out.println("Light Checkbox created");
     }
 }
 
-public class Main {
+interface UIFactory {
+    Button createButton();
+    Checkbox createCheckbox();
+}
+
+class DarkFactory implements UIFactory {
+    public Button createButton() {
+        return new DarkButton();
+    }
+
+    public Checkbox createCheckbox() {
+        return new DarkCheckbox();
+    }
+}
+
+class LightFactory implements UIFactory {
+    public Button createButton() {
+        return new LightButton();
+    }
+
+    public Checkbox createCheckbox() {
+        return new LightCheckbox();
+    }
+}
+
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        ShapeFactory factory = new ShapeFactory();
-        
-        while (true) {
-            String input = sc.nextLine().trim();
-            if (input.equalsIgnoreCase("exit")) {
-                break;
-            }
-            
-            Shape shape = factory.getShape(input);
-            if (shape != null) {
-                shape.draw();
-            } else {
-                System.out.println("Invalid shape: " + input);
-            }
+
+        String theme = sc.nextLine();
+
+        UIFactory factory;
+
+        if (theme.equalsIgnoreCase("dark")) {
+            factory = new DarkFactory();
+        } 
+        else if (theme.equalsIgnoreCase("light")) {
+            factory = new LightFactory();
+        } 
+        else {
+            System.out.println("Invalid theme");
+            return;
         }
-        sc.close();
+
+        Button button = factory.createButton();
+        Checkbox checkbox = factory.createCheckbox();
+
+        button.display();
+        checkbox.display();
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
-<img width="657" height="470" alt="image" src="https://github.com/user-attachments/assets/552c59e2-0301-4187-9149-446c52b3c02e" />
 
-
-
-## RESULT:
-Thus, the Java program to simulate Shape Drawing using the Factory Design Pattern was successfully implemented and executed.
-
-
-
-
+<img width="517" height="285" alt="image" src="https://github.com/user-attachments/assets/dbafbbc3-2303-4c1d-8eb8-9b3278f90fa6" />
 
 
 ## RESULT:
+Thus, the Java program to implement the Abstract Factory Design Pattern for creating Dark and Light UI components was successfully executed and the output was verified.
