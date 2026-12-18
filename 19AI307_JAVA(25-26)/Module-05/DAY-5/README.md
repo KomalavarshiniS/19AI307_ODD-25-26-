@@ -22,7 +22,7 @@ To Read N numbers from user, use a fixed thread pool (size 3) to compute the sum
 ## PROGRAM:
  ```
 
-Program to implement a InputStreamReader using Java
+Program to implement a MULTITHREADING -SYNCHRONIZATION using Java
 Developed by: KOMALAVARSHINI.S
 RegisterNumber:  212224230133
 
