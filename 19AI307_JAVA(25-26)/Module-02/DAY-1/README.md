@@ -1,65 +1,92 @@
 # Ex.No:2(A) CLASS AND OBJECT
 
 ## QUESTION:
-Create a class Course with attributes code, title, credits.
+Create a class City with attributes: cityName (String), population (long), area (double). Create an object. Print all details.
+```
+import java.util.Scanner;
+class City {
 
-<img width="403" height="120" alt="image" src="https://github.com/user-attachments/assets/be03df22-daf0-41bc-a6c8-e2d3ad459c5d" />
+    String cityName;
+    long population;
+    double area;
 
+    void printDetails() {
+           // Your Code Here
+    }
+}
+
+class prog {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+         // Your Code Here
+         scanner.close();
+    }
+}
+
+```
+
+
+<img width="287" height="192" alt="image" src="https://github.com/user-attachments/assets/5d4f9680-13ed-4c01-9e8f-294d048c6348" />
 
 
 
 ## AIM:
-To write a Java program to create and display details of two courses using objects.
-
+To write a Java program to create a class and object, assign values to attributes, and display the city details.
 ## ALGORITHM :
-Start the program.
-Create a class Course with attributes code, title, and credits.
-Create two Course objects and read their details from the user.
-Store the input values in the respective object attributes.
-Display the details of both courses and stop the program.
+1. Start the program.
+2. Create a class named City.
+3. Declare three attributes: cityName, population, and area.
+4. Create a method printDetails() to display the city details.
+5. Create an object of the City class.
+6. Read the city name, population, and area from the user.
+7. Assign the values to the object attributes.
+8. Call the printDetails() method.
+9. Stop the program.
 ## PROGRAM:
 ```
-Program to implement a Class and Objects using Java
-Developed by: INDHUMATHI L
-RegisterNumber: 212224220037
+Program to implement Class and Object using Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 ## SOURCE CODE:
 ```
 import java.util.Scanner;
-class Course{
-    String code;
-    String title;
-    int credits;
+
+class City {
+    String cityName;
+    long population;
+    double area;
+
+    void printDetails() {
+        System.out.println("City Name: " + cityName);
+        System.out.println("Population: " + population);
+        System.out.println("Area: " + area);
+    }
 }
 
-public class Main {
+class prog {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
-        Course c1 = new Course();
-        c1.code = sc.next();
-        c1.title = sc.next();
-        c1.credits = sc.nextInt();
+        City c = new City();
 
-        Course c2 = new Course();
-        c2.code = sc.next();
-        c2.title = sc.next();
-        c2.credits = sc.nextInt();
+        c.cityName = scanner.nextLine();
+        c.population = scanner.nextLong();
+        c.area = scanner.nextDouble();
 
-        System.out.println(c1.code + " | " + c1.title + " | " + c1.credits + " credits");
-        System.out.println(c2.code + " | " + c2.title + " | " + c2.credits + " credits");
+        c.printDetails();
 
-        sc.close();
+        scanner.close();
     }
 }
 ```
 ## OUTPUT:
-<img width="772" height="189" alt="image" src="https://github.com/user-attachments/assets/61b4ac29-ae14-4990-9647-1d0a16c846b4" />
+<img width="512" height="337" alt="image" src="https://github.com/user-attachments/assets/98a59611-b579-480f-81c6-75ab997d4eef" />
 
 
 
 ## RESULT:
-Hence, the Java program for creating and displaying the details of two course objects was executed successfully and the output was displayed.
+Thus, the Java program to create a class and object named City and display its details was successfully executed and the output was verified.
 
 
 
