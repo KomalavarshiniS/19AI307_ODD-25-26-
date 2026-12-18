@@ -1,103 +1,71 @@
-# Ex.No:4(C)  COMPOSITION IN JAVA
+
+# Ex.No:4(C) – COMPOSITION IN JAVA
 
 ## QUESTION:
-Create animals from two regions: "Africa" and "Asia". Use Abstract Factory to create families of animals (Herbivore, Carnivore). Print the interaction result.
-
-
+Write a Java program to demonstrate composition by creating an Engine class inside a Car class. The Car class should create and use an Engine object to display its capacity.
 
 ## AIM:
-To write a Java program demonstrating Composition and Abstract Factory Pattern by creating animal families of different regions and displaying interactions between herbivores and carnivores.
+To write a Java program to demonstrate composition using the Has-A relationship between Car and Engine classes.
 
-## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create interfaces Herbivore and Carnivore.
-4. Create concrete animal classes (e.g., Wildebeest, Lion, Deer, Tiger) implementing those interfaces.
-5. Create an abstract factory class for producing families of animals.
-6. Implement region-based factories (AfricaFactory, AsiaFactory).
-7. In the main program, instantiate factories and show interactions.
-8. Print the result.
-9. Stop the program.
-
-
-
-
+## ALGORITHM:
+1. Create a class named Engine.
+2. Declare a variable capacity inside the Engine class.
+3. Create a constructor to initialize the capacity.
+4. Create a class named Car.
+5. Declare an Engine object inside the Car class.
+6. Create a constructor in Car to initialize the Engine object.
+7. Create a display() method to print the engine capacity.
+8. Get the engine capacity from the user.
+9. Create a Car object and call the display() method.
 
 ## PROGRAM:
- ```
-Program to implement a Behaviour Pattern using Java
-Developed by: KOMALAVARSHINI.S
-RegisterNumber:  212224230133
-
+```
+Program to demonstrate Composition in Java
+Developed by: KOMALAVARSHINI S
+RegisterNumber: 212224230133
 ```
 
 ## SOURCE CODE:
 ```java
 import java.util.Scanner;
 
-interface Herbivore {}
-interface Carnivore {
-    void eat(Herbivore h);
-}
+class Engine {
+    int capacity;
 
-class Wildebeest implements Herbivore {}
-class Lion implements Carnivore {
-    public void eat(Herbivore h) {
-        System.out.println("Lion eats Wildebeest");
+    Engine(int capacity) {
+        this.capacity = capacity;
     }
 }
 
-class Buffalo implements Herbivore {}
-class Tiger implements Carnivore {
-    public void eat(Herbivore h) {
-        System.out.println("Tiger eats Buffalo");
+class Car {
+    private Engine engine;
+
+    Car(int capacity) {
+        engine = new Engine(capacity);
+    }
+
+    void display() {
+        System.out.println("Engine capacity: " +
+                engine.capacity + " cc");
     }
 }
 
-interface AnimalFactory {
-    Herbivore createHerbivore();
-    Carnivore createCarnivore();
-}
-
-class AfricaFactory implements AnimalFactory {
-    public Herbivore createHerbivore() { return new Wildebeest(); }
-    public Carnivore createCarnivore() { return new Lion(); }
-}
-
-class AsiaFactory implements AnimalFactory {
-    public Herbivore createHerbivore() { return new Buffalo(); }
-    public Carnivore createCarnivore() { return new Tiger(); }
-}
-
-public class Main {
+class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String region = sc.nextLine().toLowerCase();
-        AnimalFactory factory;
 
-        if (region.equals("africa")) factory = new AfricaFactory();
-        else if (region.equals("asia")) factory = new AsiaFactory();
-        else {
-            System.out.println("Invalid region");
-            return;
-        }
+        int capacity = sc.nextInt();
 
-        Carnivore carn = factory.createCarnivore();
-        Herbivore herb = factory.createHerbivore();
-        carn.eat(herb);
+        Car car = new Car(capacity);
+        car.display();
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-<img width="467" height="201" alt="image" src="https://github.com/user-attachments/assets/5e9f9305-c186-4e41-b199-7723f55f9de3" />
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/0f3667fb-eb40-43de-838b-0abb6e1e8b73" />
 
 
 
 ## RESULT:
-Thus, the program using Composition and Abstract Factory Pattern was successfully implemented and executed to create animal interactions for African and Asian regions.
+Thus, the Java program to demonstrate composition using Car and Engine classes was successfully executed and the output was verified.
